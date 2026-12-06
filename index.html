@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>استبيان الوعي المروري – الوادي الجديد</title>
+<style>
+:root{--ink:#14213d;--ink2:#47536b;--bg:#f3f1ea;--card:#fff;--line:#dcd8cc;--brand:#0b5d4b;--brand2:#0f7a63;--amber:#f2a900;--red:#c0392b;--ok:#1e8e5a;--soft:#e8f3ef}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Cairo","Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;font-size:16px}
+header.top{background:linear-gradient(135deg,#0b3d33,var(--brand));color:#fff;padding:18px 16px 22px;position:relative;overflow:hidden}
+header.top:after{content:"";position:absolute;inset:auto 0 0 0;height:8px;background:repeating-linear-gradient(90deg,var(--amber) 0 28px,#14213d 28px 56px)}
+.wrap{max-width:860px;margin:0 auto;padding:0 14px}
+.top h1{margin:0;font-size:1.25rem;line-height:1.5}
+.top p{margin:4px 0 0;opacity:.85;font-size:.9rem}
+.top .row{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.lock{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:10px;padding:8px 12px;font:inherit;font-size:.85rem;cursor:pointer;white-space:nowrap}
+main{padding:18px 0 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 1px 2px rgba(20,33,61,.05)}
+h2{font-size:1.15rem;margin:0 0 6px}
+h3{font-size:1rem;margin:0 0 10px}
+.muted{color:var(--ink2);font-size:.9rem}
+.btn{font:inherit;font-weight:700;border:0;border-radius:12px;padding:12px 20px;cursor:pointer;background:var(--brand);color:#fff}
+.btn:hover{background:var(--brand2)}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.danger{background:var(--red)}
+.btn.sm{padding:8px 12px;font-size:.85rem;border-radius:10px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:6px}
+.progress{height:10px;background:#e3dfd3;border-radius:99px;overflow:hidden;margin:10px 0 4px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--amber),var(--brand2));width:0;transition:width .3s}
+.q{padding:14px 0;border-top:1px dashed var(--line)}
+.q:first-of-type{border-top:0}
+.q .t{font-weight:700;margin-bottom:8px}
+.q.err .t{color:var(--red)}
+.q.err .t:after{content:" — مطلوب";font-weight:400;font-size:.85rem}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;background:#fff}
+.opt input{width:18px;height:18px;accent-color:var(--brand);flex:none}
+.opt:has(input:checked){border-color:var(--brand);background:var(--soft)}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.scale label{border:1.5px solid var(--line);border-radius:10px;text-align:center;padding:9px 2px;font-size:.72rem;cursor:pointer;background:#fff;line-height:1.35;display:flex;align-items:center;justify-content:center;min-height:48px}
+.scale input{position:absolute;opacity:0;pointer-events:none}
+.scale label:has(input:checked){background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
+textarea,input[type=text],input[type=password],select{width:100%;font:inherit;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff;color:var(--ink)}
+textarea{min-height:90px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.kpi{background:var(--soft);border-radius:14px;padding:12px;text-align:center}
+.kpi b{display:block;direction:ltr;font-size:1.6rem;line-height:1.2;color:var(--brand)}
+.kpi span{font-size:.8rem;color:var(--ink2)}
+.bar{margin:8px 0}
+.bar .l{display:flex;justify-content:space-between;gap:8px;font-size:.86rem}
+.bar .tr{height:10px;background:#ece8dc;border-radius:99px;overflow:hidden;margin-top:3px}
+.bar .tr i{display:block;height:100%;background:var(--brand2);border-radius:99px}
+.bar.warn .tr i{background:var(--red)}.bar.mid .tr i{background:var(--amber)}
+.badge{display:inline-block;padding:3px 12px;border-radius:99px;font-weight:700;font-size:.85rem;color:#fff}
+.hi{background:var(--ok)}.md{background:#b97f00}.lo{background:var(--red)}
+.gauge{font-size:3rem;font-weight:800;line-height:1;color:var(--brand)}
+.tip{background:#fff8e1;border-right:5px solid var(--amber);padding:10px 12px;border-radius:10px;margin:8px 0;font-size:.92rem}
+.rev{font-size:.9rem;padding:8px 0;border-top:1px dashed var(--line)}
+.rev .ok{color:var(--ok);font-weight:700}.rev .no{color:var(--red);font-weight:700}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{font:inherit;border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 16px;cursor:pointer;font-weight:700}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:.84rem}
+th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:right;vertical-align:top}
+th{background:#f7f5ee;white-space:nowrap}
+.scroll{overflow-x:auto}
+.modal{position:fixed;inset:0;background:rgba(20,33,61,.6);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+.modal.on{display:flex}
+.modal .box{background:#fff;border-radius:16px;padding:20px;width:100%;max-width:360px}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.hide{display:none!important}
+.sig{font-size:.8rem;color:var(--ink2);text-align:center;margin-top:20px}
+@media print{header .lock,.tabs,.tools,.noprint{display:none!important}body{background:#fff}.card{break-inside:avoid;box-shadow:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><div class="row">
+<div><h1 id="hTitle"></h1><p id="hSub"></p></div>
+<button class="lock" id="btnLock">🔒 الإدارة</button>
+</div></div></header>
+
+<main class="wrap">
+<section id="vIntro"></section>
+<section id="vForm" class="hide"></section>
+<section id="vResult" class="hide"></section>
+<section id="vAdmin" class="hide"></section>
+<p class="sig">الإجابات سرية ولا تتضمن أي بيانات شخصية، وتُستخدم لأغراض التوعية والدراسة فقط.</p>
+</main>
+
+<div class="modal" id="mPass"><div class="box">
+<h3>دخول لوحة الإدارة</h3>
+<label class="muted" for="pw">كلمة المرور</label>
+<input type="password" id="pw" autocomplete="off">
+<p id="pwErr" class="muted" style="color:var(--red);min-height:1.5em;margin:6px 0"></p>
+<div class="nav"><button class="btn ghost" id="pwCancel">إلغاء</button><button class="btn" id="pwOk">دخول</button></div>
+</div></div>
+
+<script>
+"use strict";
+const KEY="ndv_traffic_survey_v1",CFGKEY="ndv_traffic_cfg_v1",PH=174588047;
+const LIK=["لا أوافق بشدة","لا أوافق","محايد","أوافق","أوافق بشدة"];
+const FRQ=["أبداً","نادراً","أحياناً","غالباً","دائماً"];
+const REASONS=[
+["الاستعجال وضيق الوقت","حملات «اخرج مبكراً» وتوعية بإدارة زمن الرحلة، مع إبراز أن الوقت المكتسب من السرعة دقائق معدودة مقابل خطر مضاعف."],
+["الاعتياد على المخالفة دون التعرض لعواقب","تكثيف الضبط المتكرر والمرئي في أوقات وأماكن غير متوقعة لكسر عادة «الإفلات من المخالفة»."],
+["الثقة الزائدة في مهارتي في القيادة","برامج «إدراك المخاطر» وعرض حوادث واقعية لسائقين ذوي خبرة طويلة داخل صالات الانتظار بوحدات المرور."],
+["غياب الرادار أو ضعف الرقابة المرورية","زيادة الرادارات المتنقلة وكاميرات الرصد وقياس متوسط السرعة بين النقاط على الطرق الصحراوية."],
+["الطريق خالٍ وطويل ويغري بالسرعة","لافتات تذكير متكررة بالسرعة، مطبات صوتية تحذيرية قبل المنحنيات والتقاطعات، وقياس متوسط السرعة."],
+["تقليد السائقين الآخرين","حملات تبرز أن أغلب السائقين ملتزمون (المعيار الاجتماعي) وتكريم السائق الملتزم علناً."],
+["ضغط العمل أو الركاب أو صاحب المركبة","إلزام أصحاب المركبات وشركات النقل بساعات قيادة وراحة محددة ومساءلتهم عن مخالفات سائقيهم."],
+["عدم الاقتناع بجدوى بعض القواعد","شرح «لماذا» وراء كل قاعدة بأرقام وأمثلة محلية بدلاً من الاكتفاء بذكر العقوبة."],
+["الغرامة قليلة ولا تمثل رادعاً","تفعيل نظام النقاط والتصعيد عند تكرار المخالفة حتى سحب الرخصة."],
+["سوء حالة الطريق أو غياب اللوحات والعلامات","مراجعة هندسية للمواقع الخطرة: تخطيط، علامات عاكسة، إنارة ولوحات تحذير."],
+["الإرهاق والملل في الطرق الصحراوية الطويلة","استراحات مجهزة كل مسافة مناسبة ولافتات «استرح… الطريق طويل» وتوعية بقاعدة الراحة كل ساعتين."],
+["الاعتقاد بأن الحادث «لن يحدث لي»","عرض إحصاءات وقصص حوادث من داخل المحافظة لتقريب الخطر من السائق."],
+["لا أرتكب مخالفات مرورية",""]];
+const RL=REASONS.map(r=>r[0]);
+const S=[
+{id:"d",title:"أولاً: البيانات العامة",desc:"بيانات عامة للتصنيف فقط، دون اسم أو رقم.",q:[
+{id:"d_markaz",t:"وحدة المرور / المركز",o:["الخارجة","الداخلة","الفرافرة","باريس","بلاط"]},
+{id:"d_visit",t:"سبب زيارتك لوحدة المرور اليوم",o:["استخراج أو تجديد رخصة قيادة","ترخيص أو تجديد رخصة مركبة","سداد مخالفات","خدمة أخرى"]},
+{id:"d_age",t:"الفئة العمرية",o:["أقل من 21 سنة","21 – 30","31 – 40","41 – 50","أكثر من 50"]},
+{id:"d_gender",t:"النوع",o:["ذكر","أنثى"]},
+{id:"d_edu",t:"المستوى التعليمي",o:["يقرأ ويكتب","مؤهل متوسط","مؤهل فوق المتوسط","مؤهل عالٍ","دراسات عليا"]},
+{id:"d_lic",t:"نوع رخصة القيادة",o:["خاصة","مهنية","دراجة نارية","لا أحمل رخصة حالياً"]},
+{id:"d_veh",t:"نوع المركبة التي تقودها غالباً",o:["ملاكي","أجرة / ميكروباص","نقل خفيف","نقل ثقيل","دراجة نارية"]},
+{id:"d_exp",t:"سنوات الخبرة في القيادة",o:["أقل من سنتين","2 – 5 سنوات","6 – 10 سنوات","أكثر من 10 سنوات"]},
+{id:"d_road",t:"أين تقود في أغلب الأوقات؟",o:["داخل المدينة","الطرق الصحراوية بين المراكز والمحافظات","كلاهما بالتساوي"]}]},
+{id:"k",title:"ثانياً: المعرفة بقواعد المرور والسلامة",desc:"اختر الإجابة التي تراها صحيحة. لا توجد درجات نجاح أو رسوب.",q:[
+{id:"k1",t:"ما الحد الأقصى لسرعة السيارة الملاكي داخل المدن ما لم تحدد لافتة غير ذلك؟",o:["40 كم/س","60 كم/س","80 كم/س","100 كم/س"],c:1,e:"60 كم/س داخل المدن وفق قانون المرور المصري."},
+{id:"k2",t:"ما مسافة الأمان الصحيحة بينك وبين السيارة التي أمامك؟",o:["طول سيارة واحدة مهما كانت السرعة","ثانية واحدة","ثلاث ثوانٍ على الأقل وتزيد في الظروف السيئة","لا توجد قاعدة محددة"],c:2,e:"قاعدة الثلاث ثوانٍ تمنحك زمناً كافياً لرد الفعل والتوقف."},
+{id:"k3",t:"ما أثر استخدام الهاتف المحمول أثناء القيادة؟",o:["يضاعف احتمال وقوع حادث نحو أربع مرات","لا يؤثر على السائق المتمرس","يؤثر عند كتابة الرسائل فقط","يؤثر داخل المدن فقط"],c:0,e:"تقدّر منظمة الصحة العالمية أن استخدام الهاتف يرفع خطر الحادث نحو 4 مرات."},
+{id:"k4",t:"ما فائدة حزام الأمان لركاب المقاعد الأمامية؟",o:["ضروري على الطرق السريعة فقط","غير ضروري مع وجود الوسائد الهوائية","يخص السائق وحده","يقلل خطر الوفاة إلى النصف تقريباً"],c:3,e:"الحزام يقلل خطر الوفاة للجالسين في الأمام بنحو 45–50%، والوسادة الهوائية لا تغني عنه."},
+{id:"k5",t:"شعرت بالنعاس على طريق صحراوي طويل. ما التصرف الصحيح؟",o:["فتح النافذة ورفع صوت المذياع والاستمرار","التوقف في مكان آمن خارج الطريق وأخذ قسط من الراحة","زيادة السرعة للوصول أسرع","شرب منبه والاستمرار دون توقف"],c:1,e:"النوم هو العلاج الوحيد للنعاس؛ توقف في مكان آمن واسترح."},
+{id:"k6",t:"ماذا تعني الإشارة الضوئية الصفراء المتقطعة؟",o:["التوقف التام","أولوية المرور لك","تهدئة السرعة والعبور بحذر","الإشارة معطلة ولا قواعد"],c:2,e:"الأصفر المتقطع يعني التهدئة والانتباه ثم العبور بحذر."},
+{id:"k7",t:"اللوحة المثلثة ذات الإطار الأحمر هي لوحة…",o:["تحذيرية","إرشادية","إلزامية","خدمات"],c:0,e:"المثلث بإطار أحمر = تحذير من خطر قادم."},
+{id:"k8",t:"انفجر أحد الإطارات أثناء السير بسرعة. ما التصرف الصحيح؟",o:["الضغط على الفرامل بقوة فوراً","تدوير المقود سريعاً نحو جانب الطريق","شد فرامل اليد","تثبيت المقود بقوة ورفع القدم عن الوقود تدريجياً دون فرملة مفاجئة"],c:3,e:"الفرملة المفاجئة تفقدك السيطرة؛ ثبّت المقود وخفف السرعة تدريجياً."},
+{id:"k9",t:"لمن الأولوية عند الدوران (الميدان)؟",o:["للقادم من اليمين خارج الدوران","للمركبات الموجودة داخل الدوران","للمركبة الأكبر حجماً","للأسرع وصولاً"],c:1,e:"الأولوية لمن هو داخل الدوران."},
+{id:"k10",t:"فاجأتك عاصفة رملية أثناء القيادة. ماذا تفعل؟",o:["أسرع للخروج من العاصفة","أشغل الضوء العالي وأستمر بنفس السرعة","أهدئ السرعة وأضيء الأنوار المنخفضة وأتوقف خارج الطريق تماماً إذا انعدمت الرؤية","أتوقف في حارة السير وأشغل إشارات الانتظار"],c:2,e:"التوقف يكون خارج نهر الطريق تماماً حتى لا تصدمك مركبة قادمة."},
+{id:"k11",t:"عند مقابلة سيارة قادمة ليلاً على طريق مزدوج الاتجاه يجب…",o:["استخدام الضوء المنخفض","استخدام الضوء العالي لرؤية أفضل","إطفاء الأنوار لحظياً","التبديل المتكرر بين العالي والمنخفض"],c:0,e:"الضوء العالي يبهر السائق المقابل ويسبب حوادث تصادم أمامية."},
+{id:"k12",t:"أين يجلس الطفل الصغير في السيارة؟",o:["في حضن الراكب الأمامي","في المقعد الأمامي بالحزام العادي","واقفاً بين المقعدين","في المقعد الخلفي بوسيلة تثبيت مناسبة لعمره"],c:3,e:"المقعد الخلفي مع مقعد أطفال مناسب هو الأكثر أماناً."}]},
+{id:"a",title:"ثالثاً: القناعات والاتجاهات",desc:"حدد مدى موافقتك على كل عبارة بصراحة.",q:[
+{id:"a1",ty:"lik",t:"الالتزام بالسرعة المقررة يحميني حتى لو كان الطريق خالياً."},
+{id:"a2",ty:"lik",r:1,t:"السائق الماهر يستطيع القيادة بسرعة عالية بأمان."},
+{id:"a3",ty:"lik",t:"قواعد المرور وُضعت لحماية الأرواح لا لتحصيل الغرامات."},
+{id:"a4",ty:"lik",r:1,t:"لا بأس بمخالفة بسيطة ما دام لا يوجد رادار أو رجل مرور."},
+{id:"a5",ty:"lik",r:1,t:"الحوادث قضاء وقدر ولا علاقة كبيرة لها بسلوك السائق."},
+{id:"a6",ty:"lik",t:"ربط حزام الأمان ضروري حتى في المشاوير القصيرة."},
+{id:"a7",ty:"lik",r:1,t:"استخدام الهاتف لثوانٍ أثناء القيادة لا يشكل خطراً حقيقياً."},
+{id:"a8",ty:"lik",t:"أفضّل أن أتأخر عن موعدي على أن أخالف قواعد المرور."}]},
+{id:"b",title:"رابعاً: السلوك الفعلي أثناء القيادة",desc:"خلال آخر 12 شهراً، كم مرة حدث منك الآتي؟ الصراحة هنا هي أساس الدراسة.",q:[
+{id:"b1",ty:"frq",k:"k1",s:"تجاوز السرعة",t:"تجاوزت السرعة المقررة."},
+{id:"b2",ty:"frq",k:"k3",s:"استخدام الهاتف",t:"استخدمت الهاتف المحمول باليد أثناء القيادة."},
+{id:"b3",ty:"frq",k:"k4",s:"عدم ربط الحزام",t:"قدت دون ربط حزام الأمان."},
+{id:"b4",ty:"frq",k:"k5",s:"القيادة مع الإرهاق",t:"واصلت القيادة وأنا أشعر بالنعاس أو الإرهاق الشديد."},
+{id:"b5",ty:"frq",k:"k2",s:"عدم ترك مسافة أمان",t:"اقتربت كثيراً من السيارة التي أمامي."},
+{id:"b6",ty:"frq",s:"التخطي الخاطئ",t:"تخطيت في مكان غير مسموح (منحنى، مرتفع، خط متصل)."},
+{id:"b7",ty:"frq",s:"السير عكس الاتجاه",t:"سرت عكس الاتجاه أو دخلت من مكان ممنوع اختصاراً للطريق."},
+{id:"b8",ty:"frq",s:"السفر دون فحص المركبة",t:"سافرت مسافة طويلة دون فحص الإطارات وحالة المركبة."},
+{id:"b9",ty:"frq",s:"تجاهل الإشارة",t:"لم ألتزم بالإشارة الضوئية أو بتعليمات رجل المرور."},
+{id:"b10",ty:"frq",k:"k11",s:"الضوء العالي المبهر",t:"استخدمت الضوء العالي في مواجهة السيارات القادمة ليلاً."}]},
+{id:"g",title:"خامساً: لماذا تقع المخالفة مع العلم بها؟",desc:"هذا الجزء هو جوهر الاستبيان: ما الذي يدفع السائق للمخالفة وهو يعرف القاعدة؟",q:[
+{id:"g_reasons",ty:"multi",t:"عندما تخالف قاعدة تعرفها جيداً، ما الأسباب؟ (يمكن اختيار أكثر من سبب)",o:RL},
+{id:"g_main",t:"ما السبب الأهم من وجهة نظرك؟",o:RL},
+{id:"g_acc",t:"هل تعرضت لحادث مروري وأنت تقود خلال آخر 3 سنوات؟",o:["لا","مرة واحدة","أكثر من مرة"]},
+{id:"g_tick",t:"عدد المخالفات المحررة ضدك خلال آخر 12 شهراً",o:["لا يوجد","1 – 2","3 – 5","أكثر من 5"]},
+{id:"g_motiv",ty:"multi",t:"ما الذي يجعلك أكثر التزاماً بقواعد المرور؟ (يمكن اختيار أكثر من إجابة)",o:["تشديد الغرامات","زيادة الرادارات والكاميرات","حملات توعية ميدانية داخل وحدات المرور والمدارس","تحسين الطرق والإنارة واللوحات","استراحات مجهزة على الطرق الصحراوية","نظام نقاط ينتهي بسحب الرخصة","تكريم وتحفيز السائق الملتزم","تدريب عملي جاد قبل منح الرخصة"]},
+{id:"g_text",ty:"text",opt:1,t:"اقتراحك لتقليل الحوادث على طرق الوادي الجديد (اختياري)"}]}];
+const ALLQ=S.flatMap(s=>s.q),QB=Object.fromEntries(ALLQ.map(q=>[q.id,q]));
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const hash=s=>{let h=5381;for(const c of s)h=((h*33)^c.codePointAt(0))>>>0;return h};
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}};
+const save=d=>localStorage.setItem(KEY,JSON.stringify(d));
+let cfg=Object.assign({title:"استبيان قياس الوعي المروري لدى قائدي المركبات",org:"وحدات المرور – محافظة الوادي الجديد",show:true},(()=>{try{return JSON.parse(localStorage.getItem(CFGKEY))||{}}catch(e){return{}}})());
+let ans={},step=0,admin=false,tab="an",grp="d_markaz";
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0,r0=x=>Math.round(x);
+
+function score(a){
+  const kq=S[1].q,aq=S[2].q,bq=S[3].q;
+  const K=kq.filter(q=>a[q.id]===q.c).length/kq.length*100;
+  const A=(avg(aq.map(q=>q.r?4-a[q.id]:a[q.id])))/4*100;
+  const B=100-avg(bq.map(q=>a[q.id]))/4*100;
+  const I=.35*K+.25*A+.4*B;
+  return{K,A,B,I,gap:K-B,lv:I>=80?2:I>=60?1:0};
+}
+const LV=[["منخفض","lo"],["متوسط","md"],["مرتفع","hi"]];
+const lvBadge=l=>`<span class="badge ${LV[l][1]}">${LV[l][0]}</span>`;
+
+function head(){$("hTitle").textContent=cfg.title;$("hSub").textContent=cfg.org;document.title=cfg.title}
+function view(v){["vIntro","vForm","vResult","vAdmin"].forEach(x=>$(x).classList.toggle("hide",x!==v));window.scrollTo(0,0)}
+
+function intro(){
+  $("vIntro").innerHTML=`<div class="card"><h2>أهلاً بك</h2>
+  <p>نهدف من هذا الاستبيان إلى قياس مستوى الوعي المروري لدى قائدي المركبات، وفهم <b>لماذا تُرتكب المخالفات وتقع الحوادث حتى مع معرفة السائق بالقواعد</b>، للمساهمة في طرق أكثر أماناً بالوادي الجديد.</p>
+  <div class="kpis" style="margin:12px 0"><div class="kpi"><b>5</b><span>محاور</span></div><div class="kpi"><b>${ALLQ.length}</b><span>سؤالاً</span></div><div class="kpi"><b>7</b><span>دقائق تقريباً</span></div></div>
+  <p class="muted">لا نطلب اسمك أو رقم رخصتك. أجب بصراحة تامة؛ فلا تترتب على إجاباتك أي مسؤولية.</p>
+  <button class="btn" id="btnStart" style="width:100%">ابدأ الاستبيان</button></div>`;
+  $("btnStart").onclick=()=>{ans={};step=0;form();view("vForm")};
+}
+
+function qHtml(q){
+  const v=ans[q.id];let h=`<div class="q" id="q_${q.id}"><div class="t">${esc(q.t)}</div>`;
+  if(q.ty==="lik"||q.ty==="frq"){const L=q.ty==="lik"?LIK:FRQ;
+    h+=`<div class="scale" role="radiogroup">`+L.map((l,i)=>`<label><input type="radio" name="${q.id}" value="${i}" ${v===i?"checked":""}>${l}</label>`).join("")+`</div>`}
+  else if(q.ty==="text")h+=`<textarea name="${q.id}" maxlength="500" placeholder="اكتب اقتراحك هنا">${esc(v||"")}</textarea>`;
+  else{const m=q.ty==="multi";h+=`<div class="opts">`+q.o.map((o,i)=>`<label class="opt"><input type="${m?"checkbox":"radio"}" name="${q.id}" value="${i}" ${(m?(v||[]).includes(i):v===i)?"checked":""}><span>${esc(o)}</span></label>`).join("")+`</div>`}
+  return h+`</div>`;
+}
+function form(){
+  const s=S[step],last=step===S.length-1;
+  $("vForm").innerHTML=`<div class="card"><div class="muted">المحور ${step+1} من ${S.length}</div><div class="progress"><i style="width:${(step)/S.length*100}%"></i></div>
+  <h2>${s.title}</h2><p class="muted">${s.desc}</p>${s.q.map(qHtml).join("")}
+  <div class="nav"><button class="btn ghost" id="bPrev">${step?"السابق":"إلغاء"}</button><button class="btn" id="bNext">${last?"إرسال الإجابات":"التالي"}</button></div></div>`;
+  $("vForm").querySelectorAll("input,textarea").forEach(el=>el.onchange=()=>{collect();const q=QB[el.name];
+    if(q.id==="g_reasons"&&el.checked){const none=RL.length-1,i=+el.value;ans[q.id]=i===none?[none]:ans[q.id].filter(x=>x!==none);
+      document.getElementsByName(q.id).forEach(c=>c.checked=ans[q.id].includes(+c.value))}
+    $("q_"+q.id).classList.remove("err")});
+  $("bPrev").onclick=()=>{collect();if(step){step--;form();window.scrollTo(0,0)}else view("vIntro")};
+  $("bNext").onclick=()=>{collect();const bad=s.q.filter(q=>!q.opt&&(ans[q.id]===undefined||(Array.isArray(ans[q.id])&&!ans[q.id].length)));
+    s.q.forEach(q=>$("q_"+q.id).classList.toggle("err",bad.includes(q)));
+    if(bad.length){$("q_"+bad[0].id).scrollIntoView({behavior:"smooth",block:"center"});return}
+    if(last)submit();else{step++;form();window.scrollTo(0,0)}};
+}
+function collect(){S[step].q.forEach(q=>{const els=[...document.getElementsByName(q.id)];
+  if(q.ty==="text"){ans[q.id]=els[0].value.trim()}
+  else if(q.ty==="multi"){ans[q.id]=els.filter(e=>e.checked).map(e=>+e.value)}
+  else{const c=els.find(e=>e.checked);if(c)ans[q.id]=+c.value}})}
+function submit(){const d=load();d.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),ts:new Date().toISOString(),a:ans});save(d);result()}
+
+function result(){
+  const sc=score(ans);let h="";
+  if(!cfg.show){h=`<div class="card" style="text-align:center"><h2>شكراً لمشاركتك</h2><p>تم تسجيل إجاباتك بنجاح. قيادتك الآمنة تحمي حياتك وحياة الآخرين.</p>`}
+  else{
+    const tips=[];
+    if(sc.gap>10)tips.push("أنت تعرف القواعد أفضل مما تطبقها. المعرفة وحدها لا تحمي؛ التطبيق في كل رحلة هو ما يمنع الحادث.");
+    S[3].q.filter(q=>ans[q.id]>=2).forEach(q=>tips.push({b1:"خفض السرعة 5% فقط يقلل الحوادث المميتة بنحو 30%. التزم بالسرعة ولو كان الطريق خالياً.",b2:"ضع الهاتف على الصامت أو بعيداً عن يدك قبل تشغيل المحرك.",b3:"اربط الحزام قبل تحريك السيارة في كل مشوار مهما كان قصيراً.",b4:"استرح 15 دقيقة كل ساعتين على الطرق الصحراوية، ولا تقاوم النعاس.",b5:"اترك ثلاث ثوانٍ على الأقل بينك وبين السيارة التي أمامك.",b6:"لا تتخطَّ إلا إذا كانت الرؤية كاملة والطريق خالياً لمسافة كافية.",b7:"السير عكس الاتجاه سبب رئيسي للتصادم المباشر المميت؛ لا تختصر الطريق بحياتك.",b8:"افحص ضغط وحالة الإطارات والسوائل قبل كل سفر، فحرارة الطرق الصحراوية ترفع خطر انفجار الإطار.",b9:"الإشارة وتعليمات رجل المرور تنظّم أولوية الجميع؛ تجاهلها يضعك في مسار مركبة أخرى.",b10:"بدّل إلى الضوء المنخفض فور ظهور سيارة مقابلة."}[q.id]));
+    if(!tips.length)tips.push("سلوكك في القيادة آمن. استمر وكن قدوة لمن حولك.");
+    h=`<div class="card" style="text-align:center"><h2>شكراً لمشاركتك – هذه نتيجتك</h2>
+    <div class="gauge">${r0(sc.I)}<span style="font-size:1.2rem">/100</span></div><p>مستوى الوعي المروري: ${lvBadge(sc.lv)}</p></div>
+    <div class="card"><h3>تفصيل النتيجة</h3>${bar("المعرفة بالقواعد",sc.K)}${bar("القناعات والاتجاهات",sc.A)}${bar("السلوك الآمن الفعلي",sc.B)}</div>
+    <div class="card"><h3>نصائح تخصك</h3>${tips.slice(0,6).map(t=>`<div class="tip">${t}</div>`).join("")}</div>
+    <div class="card"><h3>مراجعة أسئلة المعرفة</h3>${S[1].q.map(q=>{const ok=ans[q.id]===q.c;return`<div class="rev"><span class="${ok?"ok":"no"}">${ok?"✔":"✘"}</span> ${esc(q.t)}<br><span class="muted">الصحيح: ${esc(q.o[q.c])} — ${esc(q.e)}</span></div>`}).join("")}`;
+  }
+  $("vResult").innerHTML=h+`</div><button class="btn" id="bNew" style="width:100%">مشارك جديد</button>`;
+  $("bNew").onclick=()=>{ans={};intro();view("vIntro")};view("vResult");
+}
+function bar(l,v,suf="%",cls){cls=cls??(v>=80?"":v>=60?"mid":"warn");return`<div class="bar ${cls}"><div class="l"><span>${esc(l)}</span><b>${r0(v)}${suf}</b></div><div class="tr"><i style="width:${Math.max(0,Math.min(100,v))}%"></i></div></div>`}
+function dist(rows,q,multi){const n=rows.length||1;return q.o.map((o,i)=>({o,c:rows.filter(r=>multi?(r.a[q.id]||[]).includes(i):r.a[q.id]===i).length})).map(x=>({...x,p:x.c/n*100}))}
+
+/* ---------- الإدارة ---------- */
+function adminView(){
+  const d=load(),rows=d.map(r=>({...r,s:score(r.a)}));
+  let h=`<div class="tabs noprint"><button data-t="an" class="${tab==="an"?"on":""}">لوحة التحليل</button><button data-t="rs" class="${tab==="rs"?"on":""}">الاستجابات (${d.length})</button><button data-t="st" class="${tab==="st"?"on":""}">الإعدادات</button><button data-t="out">خروج</button></div>`;
+  h+=tab==="an"?analysis(rows):tab==="rs"?responses(rows):settings(d);
+  $("vAdmin").innerHTML=h;
+  $("vAdmin").querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{if(b.dataset.t==="out"){admin=false;intro();view("vIntro")}else{tab=b.dataset.t;adminView()}});
+  bind();
+}
+function analysis(rows){
+  const n=rows.length;
+  if(!n)return`<div class="card"><h2>لا توجد استجابات بعد</h2><p class="muted">ستظهر التحليلات هنا فور تسجيل أول استجابة. يمكنك توليد بيانات تجريبية من تبويب الإعدادات لمعاينة اللوحة.</p></div>`;
+  const m=k=>avg(rows.map(r=>r.s[k])),K=m("K"),A=m("A"),B=m("B"),I=m("I"),gap=K-B;
+  const accP=rows.filter(r=>r.a.g_acc>0).length/n*100;
+  const lv=[0,1,2].map(l=>rows.filter(r=>r.s.lv===l).length);
+  const kq=S[1].q.map(q=>({q,p:rows.filter(r=>r.a[q.id]===q.c).length/n*100})).sort((a,b)=>a.p-b.p);
+  const bq=S[3].q.map(q=>({q,p:rows.filter(r=>r.a[q.id]>=2).length/n*100})).sort((a,b)=>b.p-a.p);
+  const pairs=S[3].q.filter(q=>q.k).map(q=>{const kn=rows.filter(r=>r.a[q.k]===QB[q.k].c),v=kn.filter(r=>r.a[q.id]>=2).length;return{q,kn:kn.length,v,p:kn.length?v/kn.length*100:0}}).sort((a,b)=>b.p-a.p);
+  const rs=dist(rows,QB.g_reasons,1).slice(0,-1).sort((a,b)=>b.c-a.c),rm=dist(rows,QB.g_main).slice(0,-1).sort((a,b)=>b.c-a.c),mo=dist(rows,QB.g_motiv,1).sort((a,b)=>b.c-a.c);
+  const xs=rows.map(r=>r.s.K),ys=rows.map(r=>r.s.B),mx=avg(xs),my=avg(ys);
+  const sx=Math.sqrt(avg(xs.map(x=>(x-mx)**2))),sy=Math.sqrt(avg(ys.map(y=>(y-my)**2)));
+  const cor=sx&&sy?avg(xs.map((x,i)=>(x-mx)*(ys[i]-my)))/(sx*sy):0;
+  const acc=[rows.filter(r=>r.a.g_acc===0),rows.filter(r=>r.a.g_acc>0)];
+  const gq=QB[grp],groups=gq.o.map((o,i)=>{const g=rows.filter(r=>r.a[grp]===i);return{o,n:g.length,K:avg(g.map(r=>r.s.K)),A:avg(g.map(r=>r.s.A)),B:avg(g.map(r=>r.s.B)),I:avg(g.map(r=>r.s.I))}}).filter(g=>g.n);
+  /* توصيات */
+  const rec=[];
+  if(gap>8)rec.push(`<b>المشكلة سلوكية أكثر منها معرفية:</b> متوسط المعرفة ${r0(K)}% مقابل ${r0(B)}% للسلوك الآمن (فجوة ${r0(gap)} نقطة). الأولوية للضبط والردع وتغيير العادات لا لزيادة المعلومات فقط.`);
+  else if(K<60)rec.push(`<b>ضعف معرفي واضح:</b> متوسط المعرفة ${r0(K)}%. يُوصى ببرنامج توعية مكثف واختبار نظري جاد عند استخراج وتجديد الرخصة.`);
+  else rec.push(`مستوى المعرفة (${r0(K)}%) والسلوك الآمن (${r0(B)}%) متقاربان؛ يُنصح بالحفاظ على البرامج الحالية مع التركيز على البنود الأضعف أدناه.`);
+  rec.push(`<b>أضعف بنود المعرفة:</b> ${kq.slice(0,3).map(x=>`«${esc(x.q.t)}» (${r0(x.p)}% إجابة صحيحة)`).join("، ")}. تُدرج في لوحات ومطبوعات التوعية داخل صالات الانتظار.`);
+  rec.push(`<b>أكثر المخالفات شيوعاً:</b> ${bq.slice(0,3).map(x=>`${x.q.s} (${r0(x.p)}%)`).join("، ")}. توجَّه إليها حملات الضبط الميداني.`);
+  if(pairs[0]&&pairs[0].p>=20)rec.push(`<b>أوضح مثال على «يعلم ويخالف»:</b> ${r0(pairs[0].p)}% ممن أجابوا إجابة صحيحة عن قاعدة «${pairs[0].q.s}» يخالفونها أحياناً أو أكثر.`);
+  rs.slice(0,3).filter(x=>x.c).forEach(x=>rec.push(`<b>سبب: ${esc(x.o)} (${r0(x.p)}%)</b> ← ${REASONS[RL.indexOf(x.o)][1]}`));
+  if(A<65)rec.push(`<b>القناعات تحتاج تصحيحاً (${r0(A)}%):</b> خاصة الاعتقاد بأن المهارة تعوض السرعة أو أن الحوادث لا علاقة لها بالسلوك.`);
+  if(acc[0].length&&acc[1].length)rec.push(`متوسط مؤشر الوعي لمن تعرضوا لحوادث ${r0(avg(acc[1].map(r=>r.s.I)))} مقابل ${r0(avg(acc[0].map(r=>r.s.I)))} لمن لم يتعرضوا.`);
+  if(groups.length>1){const lo=[...groups].sort((a,b)=>a.I-b.I)[0];rec.push(`<b>الفئة الأولى بالاستهداف</b> حسب «${esc(gq.t)}»: ${esc(lo.o)} (مؤشر ${r0(lo.I)}).`)}
+  if(mo[0].c)rec.push(`<b>ما يطلبه السائقون أنفسهم:</b> ${mo.slice(0,3).map(x=>`${esc(x.o)} (${r0(x.p)}%)`).join("، ")}.`);
+  const corTxt=Math.abs(cor)<.2?"ضعيفة جداً: المعرفة وحدها لا تفسر السلوك":cor>=.5?"قوية: كلما زادت المعرفة تحسن السلوك":cor>0?"متوسطة إلى ضعيفة":"عكسية";
+  return`<div class="tools noprint card"><button class="btn sm" data-x="print">طباعة التقرير / حفظ PDF</button><button class="btn sm ghost" data-x="csv">تصدير Excel (CSV)</button>${n<30?`<span class="muted">تنبيه: العينة (${n}) صغيرة؛ النتائج استرشادية حتى 30 استجابة على الأقل.</span>`:""}</div>
+  <div class="card"><h2>الملخص التنفيذي</h2><div class="kpis">
+  <div class="kpi"><b>${n}</b><span>عدد المشاركين</span></div><div class="kpi"><b>${r0(I)}</b><span>مؤشر الوعي العام /100</span></div>
+  <div class="kpi"><b>${r0(K)}%</b><span>المعرفة</span></div><div class="kpi"><b>${r0(A)}%</b><span>القناعات</span></div>
+  <div class="kpi"><b>${r0(B)}%</b><span>السلوك الآمن</span></div><div class="kpi"><b>${gap>0?"+":""}${r0(gap)}</b><span>فجوة المعرفة – التطبيق</span></div>
+  <div class="kpi"><b>${r0(accP)}%</b><span>تعرضوا لحادث (3 سنوات)</span></div><div class="kpi"><b>${cor.toFixed(2)}</b><span>ارتباط المعرفة بالسلوك</span></div></div>
+  <p class="muted" style="margin-top:10px">مؤشر الوعي = 35% معرفة + 25% قناعات + 40% سلوك. علاقة المعرفة بالسلوك ${corTxt}.</p></div>
+  <div class="card"><h3>توزيع مستويات الوعي</h3>${[2,1,0].map(l=>bar(LV[l][0]+` (${lv[l]})`,lv[l]/n*100,"%",["warn","mid",""][l])).join("")}</div>
+  <div class="card"><h3>التحليل والتوصيات</h3>${rec.map(t=>`<div class="tip">${t}</div>`).join("")}</div>
+  <div class="card"><h3>فجوة «يعلم ويخالف»</h3><p class="muted">نسبة من أجابوا إجابة صحيحة عن القاعدة ومع ذلك يخالفونها (أحياناً أو أكثر).</p>${pairs.map(p=>bar(`${p.q.s} — ${p.v} من ${p.kn} يعلمون`,p.p,"%",p.p>=40?"warn":p.p>=20?"mid":"")).join("")}</div>
+  <div class="card"><h3>أسباب المخالفة مع العلم بها</h3>${rs.map(x=>bar(`${x.o} (${x.c})`,x.p,"%","mid")).join("")}
+  <h3 style="margin-top:16px">السبب الأهم</h3>${rm.filter(x=>x.c).map(x=>bar(`${x.o} (${x.c})`,x.p,"%","mid")).join("")||'<p class="muted">—</p>'}</div>
+  <div class="card"><h3>انتشار السلوكيات الخطرة</h3><p class="muted">نسبة من يرتكبونها أحياناً أو أكثر.</p>${bq.map(x=>bar(x.q.s,x.p,"%",x.p>=40?"warn":x.p>=20?"mid":"")).join("")}</div>
+  <div class="card"><h3>أسئلة المعرفة – نسبة الإجابة الصحيحة</h3>${kq.map(x=>bar(x.q.t,x.p)).join("")}</div>
+  <div class="card"><h3>القناعات – متوسط الاتجاه الآمن</h3>${S[2].q.map(q=>bar(q.t,avg(rows.map(r=>q.r?4-r.a[q.id]:r.a[q.id]))/4*100)).join("")}</div>
+  <div class="card"><h3>المقارنة بين الفئات</h3><select id="selGrp" class="noprint" style="margin-bottom:10px">${S[0].q.concat([QB.g_acc,QB.g_tick]).map(q=>`<option value="${q.id}" ${q.id===grp?"selected":""}>${esc(q.t)}</option>`).join("")}</select>
+  <div class="scroll"><table><tr><th>${esc(gq.t)}</th><th>العدد</th><th>معرفة</th><th>قناعات</th><th>سلوك</th><th>المؤشر</th></tr>${groups.map(g=>`<tr><td>${esc(g.o)}</td><td>${g.n}</td><td>${r0(g.K)}%</td><td>${r0(g.A)}%</td><td>${r0(g.B)}%</td><td><b>${r0(g.I)}</b></td></tr>`).join("")}</table></div></div>
+  <div class="card"><h3>ما الذي يزيد الالتزام؟</h3>${mo.map(x=>bar(`${x.o} (${x.c})`,x.p,"%","")).join("")}</div>
+  <div class="card"><h3>خصائص العينة</h3>${S[0].q.map(q=>`<p style="margin:12px 0 2px"><b>${esc(q.t)}</b></p>`+dist(rows,q).map(x=>bar(`${x.o} (${x.c})`,x.p,"%","")).join("")).join("")}</div>`;
+}
+function responses(rows){
+  const sug=rows.filter(r=>r.a.g_text);
+  return`<div class="card"><h2>سجل الاستجابات</h2><div class="scroll"><table><tr><th>#</th><th>التاريخ</th><th>المركز</th><th>العمر</th><th>معرفة</th><th>قناعات</th><th>سلوك</th><th>المؤشر</th><th>المستوى</th><th></th></tr>
+  ${rows.map((r,i)=>`<tr><td>${i+1}</td><td>${new Date(r.ts).toLocaleString("ar-EG",{dateStyle:"short",timeStyle:"short"})}${r.demo?" (تجريبي)":""}</td><td>${QB.d_markaz.o[r.a.d_markaz]}</td><td>${QB.d_age.o[r.a.d_age]}</td><td>${r0(r.s.K)}</td><td>${r0(r.s.A)}</td><td>${r0(r.s.B)}</td><td><b>${r0(r.s.I)}</b></td><td>${lvBadge(r.s.lv)}</td><td><button class="btn sm danger" data-del="${r.id}">حذف</button></td></tr>`).reverse().join("")||'<tr><td colspan="10">لا توجد استجابات.</td></tr>'}</table></div></div>
+  <div class="card"><h3>اقتراحات المشاركين (${sug.length})</h3>${sug.map(r=>`<div class="tip">${esc(r.a.g_text)}</div>`).join("")||'<p class="muted">لا توجد اقتراحات مكتوبة.</p>'}</div>`;
+}
+function settings(d){
+  const demo=d.filter(r=>r.demo).length;
+  return`<div class="card"><h2>إعدادات الاستبيان</h2>
+  <label class="muted">عنوان الاستبيان</label><input type="text" id="cTitle" value="${esc(cfg.title)}">
+  <label class="muted" style="display:block;margin-top:10px">الجهة</label><input type="text" id="cOrg" value="${esc(cfg.org)}">
+  <label class="opt" style="margin-top:12px"><input type="checkbox" id="cShow" ${cfg.show?"checked":""}><span>عرض النتيجة والنصائح للمشارك بعد الإرسال</span></label>
+  <div class="nav" style="justify-content:flex-start;margin-top:12px"><button class="btn" data-x="savecfg">حفظ الإعدادات</button></div></div>
+  <div class="card"><h3>البيانات</h3><p class="muted">الاستجابات محفوظة على هذا الجهاز وهذا المتصفح فقط. لتجميع نتائج أكثر من جهاز: صدّر نسخة من كل جهاز ثم استوردها هنا.</p>
+  <div class="tools"><button class="btn sm ghost" data-x="csv">تصدير Excel (CSV)</button><button class="btn sm ghost" data-x="json">تصدير نسخة احتياطية</button><button class="btn sm ghost" data-x="imp">استيراد ودمج نسخة</button><input type="file" id="fImp" accept=".json" class="hide"></div></div>
+  <div class="card"><h3>بيانات تجريبية</h3><p class="muted">لمعاينة لوحة التحليل قبل البدء الفعلي. تُميَّز بكلمة «تجريبي» ويجب حذفها قبل جمع البيانات الحقيقية. الموجود الآن: ${demo}.</p>
+  <div class="tools"><button class="btn sm ghost" data-x="demo">توليد 40 استجابة تجريبية</button><button class="btn sm ghost" data-x="deldemo">حذف البيانات التجريبية</button></div></div>
+  <div class="card"><h3>منطقة الخطر</h3><button class="btn sm danger" data-x="wipe">حذف جميع الاستجابات (${d.length})</button></div>`;
+}
+function dl(name,text,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove()}
+function csv(){
+  const d=load(),cell=v=>`"${String(v??"").replace(/"/g,'""')}"`;
+  const val=(q,v)=>v===undefined?"":q.ty==="text"?v:q.ty==="multi"?v.map(i=>q.o[i]).join(" | "):q.ty==="lik"?LIK[v]:q.ty==="frq"?FRQ[v]:q.o[v];
+  const hd=["رقم","التاريخ",...ALLQ.map(q=>q.t),"المعرفة %","القناعات %","السلوك الآمن %","مؤشر الوعي","المستوى","تجريبي"];
+  const lines=d.map((r,i)=>{const s=score(r.a);return[i+1,r.ts,...ALLQ.map(q=>val(q,r.a[q.id])),r0(s.K),r0(s.A),r0(s.B),r0(s.I),LV[s.lv][0],r.demo?"نعم":""].map(cell).join(",")});
+  dl("نتائج-استبيان-الوعي-المروري.csv","\ufeff"+[hd.map(cell).join(","),...lines].join("\r\n"),"text/csv;charset=utf-8");
+}
+function rnd(n){return Math.floor(Math.random()*n)}
+function demoData(){
+  const d=load();
+  for(let i=0;i<40;i++){const a={},skill=Math.random(),care=Math.random();
+    ALLQ.forEach(q=>{
+      if(q.c!==undefined)a[q.id]=Math.random()<.45+skill*.45?q.c:(q.c+1+rnd(q.o.length-1))%q.o.length;
+      else if(q.ty==="lik"){const v=Math.min(4,Math.max(0,Math.round(1.5+care*2.5+(Math.random()-.5)*2)));a[q.id]=q.r?4-v:v}
+      else if(q.ty==="frq")a[q.id]=Math.min(4,Math.max(0,Math.round((1-care)*3+(Math.random()-.4)*2)));
+      else if(q.ty==="multi"){const k=1+rnd(3),n=q.id==="g_reasons"?q.o.length-1:q.o.length,set=new Set();while(set.size<k)set.add(rnd(rnd(2)?n:Math.min(n,6)));a[q.id]=[...set].sort((x,y)=>x-y)}
+      else if(q.ty==="text")a[q.id]="";
+      else a[q.id]=rnd(q.o.length)});
+    a.g_main=a.g_reasons[0];a.g_acc=care<.35?rnd(3):rnd(4)?0:1;
+    d.push({id:"demo"+Date.now().toString(36)+i,ts:new Date(Date.now()-rnd(20)*864e5).toISOString(),a,demo:true})}
+  save(d);
+}
+function bind(){
+  const v=$("vAdmin");
+  v.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{if(confirm("حذف هذه الاستجابة؟")){save(load().filter(r=>r.id!==b.dataset.del));adminView()}});
+  const sg=$("selGrp");if(sg)sg.onchange=()=>{grp=sg.value;adminView()};
+  const fi=$("fImp");if(fi)fi.onchange=()=>{const f=fi.files[0];if(!f)return;f.text().then(t=>{try{const inc=JSON.parse(t);if(!Array.isArray(inc))throw 0;const d=load(),ids=new Set(d.map(r=>r.id));let c=0;inc.forEach(r=>{if(r&&r.id&&r.a&&!ids.has(r.id)){d.push(r);c++}});save(d);alert("تم دمج "+c+" استجابة جديدة.");adminView()}catch(e){alert("الملف غير صالح.")}})};
+  v.querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>{const x=b.dataset.x;
+    if(x==="print")window.print();
+    else if(x==="csv")csv();
+    else if(x==="json")dl("نسخة-احتياطية-استبيان-المرور.json",JSON.stringify(load()),"application/json");
+    else if(x==="imp")$("fImp").click();
+    else if(x==="savecfg"){cfg={title:$("cTitle").value.trim()||cfg.title,org:$("cOrg").value.trim(),show:$("cShow").checked};localStorage.setItem(CFGKEY,JSON.stringify(cfg));head();alert("تم حفظ الإعدادات.")}
+    else if(x==="demo"){demoData();tab="an";adminView()}
+    else if(x==="deldemo"){save(load().filter(r=>!r.demo));adminView()}
+    else if(x==="wipe"){if(confirm("سيتم حذف جميع الاستجابات نهائياً. هل أنت متأكد؟")&&confirm("تأكيد أخير: لا يمكن التراجع.")){save([]);adminView()}}});
+}
+$("btnLock").onclick=()=>{if(admin){adminView();view("vAdmin")}else{$("pw").value="";$("pwErr").textContent="";$("mPass").classList.add("on");$("pw").focus()}};
+$("pwCancel").onclick=()=>$("mPass").classList.remove("on");
+$("pwOk").onclick=()=>{if(hash($("pw").value)===PH){admin=true;$("mPass").classList.remove("on");adminView();view("vAdmin")}else $("pwErr").textContent="كلمة المرور غير صحيحة"};
+$("pw").onkeydown=e=>{if(e.key==="Enter")$("pwOk").click()};
+head();intro();
+</script>
+</body>
+</html>
